@@ -41,6 +41,7 @@ Laporan memuat nama komputer dan komponennya. Hapus namanya sebelum laporan diun
 | Bagian | Caranya |
 |---|---|
 | Prosesor, RAM, penyimpanan, VGA, monitor, motherboard | dibaca dari firmware dan sistemnya, bukan dari stiker atau iklan |
+| BIOS | versi dan umurnya, mode UEFI atau Legacy, Secure Boot, versi TPM |
 | Prosesor sampel pabrik, VGA palsu | nama prosesor; jumlah inti dan lebar jalur memori dibandingkan dengan tabel kartu NVIDIA asli |
 | Kondisi SSD | keausan, jam nyala, data tertulis, dan galat, dari catatan kesehatan SSD itu sendiri |
 | Kerusakan 90 hari terakhir | mati mendadak, layar biru, serta galat perangkat, SSD, dan VGA di catatan sistem |
@@ -59,6 +60,7 @@ Yang belum diperiksa tidak pernah ditulis baik. Kalau komputernya mati di tengah
 | Uji beban | ya | ya | ya |
 | Kondisi SSD | NVMe selalu, SATA sebagai administrator | sebagai root | hanya lolos atau gagal |
 | Keping RAM | ya | sebagai root | bila macOS melaporkannya |
+| Mode BIOS, Secure Boot, TPM | ya | ya | tidak |
 | Mati mendadak, layar biru | ya | tidak | tidak |
 | Galat prosesor, SSD, dan VGA di catatan sistem | ya | bila jurnalnya terbaca | tidak |
 | Suhu dan daya VGA | NVIDIA | NVIDIA | tidak |
@@ -68,6 +70,7 @@ Yang belum diperiksa tidak pernah ditulis baik. Kalau komputernya mati di tengah
 - Hasil baik mengurangi risiko, bukan jaminan.
 - Belum pernah dicoba: uji suara, mode administrator, komputer yang diaktifkan lewat KMS, dan Linux di komputer dengan VGA sungguhan. Pada uji di Windows, RAM kosong laptopnya terlalu sedikit, jadi uji RAM terlewati di sana.
 - Suhu prosesor tidak dibaca. Untuk itu perlu driver, dan driver tidak pantas dipasang di komputer orang. Sebagai gantinya, aplikasi mengukur turunnya kecepatan saat dibebani.
+- Password BIOS dan setelan lain di dalam BIOS tidak bisa dibaca. Nyalakan ulang komputernya, tekan Del atau F2, dan pastikan BIOS-nya terbuka tanpa password.
 - Merek dan watt PSU tidak bisa dibaca perangkat lunak. Lihat labelnya.
 - RAM yang sedang dipakai sistem tidak ikut diuji.
 - "Aktif" bukan bukti lisensi Windows-nya resmi. Aplikasi hanya mengenali aktivasi volume (KMS), yang wajar di komputer kantor dan jarang di rumah.

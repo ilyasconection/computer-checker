@@ -190,6 +190,10 @@ pub fn kumpulkan() -> Info {
         .trim()
         .into(),
         bios: teks(alat, "boot_rom_version"),
+        bios_umur_hari: None,
+        uefi: None,
+        secure_boot: None,
+        tpm: None,
         ram_mb: memori_mb().0,
         keping: keping(&p),
         cakram: cakram(&p),

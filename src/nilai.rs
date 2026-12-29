@@ -1,8 +1,8 @@
 use crate::bahasa::{desimal, f, ribuan, t};
 use crate::data::Kelompok::{Beban as BEBAN, Isi as ISI, Mata as DILIHAT, Sehat as SEHAT};
 use crate::data::{
-    HasilUji, HasilVga, Info, Jawab, JenisCakram, Kelompok, MATA, Nilai, Putusan, Temuan, Uji, Vga,
-    mata,
+    HasilUji, HasilVga, Info, Jawab, JenisCakram, Kelompok, MATA, Nilai, Putusan, Temuan, Tpm, Uji,
+    Vga, mata,
 };
 use crate::jalan::Tahap;
 
@@ -386,10 +386,84 @@ fn lewat_kms(kanal: &str) -> bool {
     kanal.trim().eq_ignore_ascii_case("Volume:GVLK")
 }
 
+const BIOS_LAMA: i64 = 3 * 365;
+
+fn isi_bios(d: &mut Daftar, info: &Info) {
+    if !info.papan.is_empty() {
+        let nama = t!("Motherboard", "Motherboard", "主板");
+        d.t(ISI, nama, Nilai::Info, info.papan.clone(), "");
+    }
+    if !info.bios.is_empty() {
+        let saran = match info.bios_umur_hari {
+            Some(h) if h >= BIOS_LAMA => {
+                let n = h / 365;
+                f!(
+                    "This version is {n} years old. See if the motherboard maker's website has a newer one.",
+                    "Versi ini sudah {n} tahun. Lihat apakah ada versi baru di situs pembuat motherboard-nya.",
+                    "此版本已有 {n} 年。请到主板厂商网站查看是否有新版本。"
+                )
+            }
+            _ => String::new(),
+        };
+        d.t(ISI, "BIOS", Nilai::Info, info.bios.clone(), saran);
+    }
+    if let Some(uefi) = info.uefi {
+        let (isi, saran) = if uefi {
+            ("UEFI", "")
+        } else {
+            (
+                t!("Legacy", "Legacy (lama)", "Legacy（旧式）"),
+                t!(
+                    "Windows 11 and some online games need UEFI. Switching may mean reinstalling Windows.",
+                    "Windows 11 dan sebagian game online perlu UEFI. Menggantinya bisa berarti pasang ulang Windows.",
+                    "Windows 11 和部分网络游戏需要 UEFI。切换后可能要重装 Windows。"
+                ),
+            )
+        };
+        let nama = t!("BIOS mode", "Mode BIOS", "BIOS 模式");
+        d.t(ISI, nama, Nilai::Info, isi, saran);
+    }
+    if let Some(nyala) = info.secure_boot.filter(|_| info.uefi != Some(false)) {
+        let (isi, saran) = if nyala {
+            (t!("On", "Menyala", "已开启"), "")
+        } else {
+            (
+                t!("Off", "Mati", "已关闭"),
+                t!(
+                    "Some online games need it. It can usually be turned on in the BIOS.",
+                    "Sebagian game online memerlukannya. Biasanya bisa dinyalakan di BIOS.",
+                    "部分网络游戏需要它，通常可在 BIOS 中开启。"
+                ),
+            )
+        };
+        d.t(ISI, "Secure Boot", Nilai::Info, isi, saran);
+    }
+    if let Some(tpm) = info.tpm {
+        let (isi, saran) = match tpm {
+            Tpm::Versi(1) => (
+                "1.2".to_string(),
+                t!(
+                    "Windows 11 needs version 2.0.",
+                    "Windows 11 perlu versi 2.0.",
+                    "Windows 11 需要 2.0 版本。"
+                ),
+            ),
+            Tpm::Versi(n) => (format!("{n}.0"), ""),
+            Tpm::Tidak => (
+                t!("Not found", "Tidak ditemukan", "未找到").to_string(),
+                t!(
+                    "Windows 11 and some online games need TPM 2.0. It may only be turned off in the BIOS.",
+                    "Windows 11 dan sebagian game online perlu TPM 2.0. Bisa jadi hanya dimatikan di BIOS.",
+                    "Windows 11 和部分网络游戏需要 TPM 2.0。它可能只是在 BIOS 中被关闭。"
+                ),
+            ),
+        };
+        d.t(ISI, "TPM", Nilai::Info, isi, saran);
+    }
+}
+
 fn isi_lain(d: &mut Daftar, info: &Info) {
     for (nama, isi) in [
-        (t!("Motherboard", "Motherboard", "主板"), info.papan.clone()),
-        ("BIOS", info.bios.clone()),
         (t!("Network", "Jaringan", "网络"), info.jaringan.join(", ")),
         (t!("System", "Sistem", "系统"), info.sistem.clone()),
     ] {
@@ -1010,6 +1084,7 @@ pub fn periksa(
     isi_cakram(&mut d, info);
     isi_vga(&mut d, info);
     isi_monitor(&mut d, info);
+    isi_bios(&mut d, info);
     isi_lain(&mut d, info);
     sehat_cakram(&mut d, info);
     sehat_riwayat(&mut d, info);
@@ -1228,6 +1303,42 @@ mod uji {
     }
 
     #[test]
+    fn bios_hanya_memberi_catatan() {
+        let baris = |i: &Info, nama: &str| {
+            jalankan(i)
+                .into_iter()
+                .find(|t| t.nama == nama)
+                .map(|t| (t.isi, !t.saran.is_empty()))
+        };
+        let ada = |isi: &str, saran: bool| Some((isi.to_string(), saran));
+        let mut i = contoh::info();
+        assert_eq!(baris(&i, "Mode BIOS"), ada("UEFI", false));
+        assert_eq!(baris(&i, "Secure Boot"), ada("Menyala", false));
+        assert_eq!(baris(&i, "TPM"), ada("2.0", false));
+        assert_eq!(baris(&i, "BIOS"), ada(&i.bios, false));
+        i.bios_umur_hari = Some(BIOS_LAMA - 1);
+        assert_eq!(baris(&i, "BIOS"), ada(&i.bios, false));
+        i.bios_umur_hari = Some(BIOS_LAMA);
+        assert_eq!(baris(&i, "BIOS"), ada(&i.bios, true));
+        i.secure_boot = Some(false);
+        i.tpm = Some(Tpm::Versi(1));
+        assert_eq!(baris(&i, "Secure Boot"), ada("Mati", true));
+        assert_eq!(baris(&i, "TPM"), ada("1.2", true));
+        i.uefi = Some(false);
+        i.tpm = Some(Tpm::Tidak);
+        assert_eq!(baris(&i, "Mode BIOS"), ada("Legacy (lama)", true));
+        assert_eq!(baris(&i, "Secure Boot"), None);
+        assert_eq!(baris(&i, "TPM"), ada("Tidak ditemukan", true));
+        assert_eq!(putuskan(&jalankan(&i)), Putusan::Sehat);
+        i.uefi = None;
+        i.secure_boot = None;
+        i.tpm = None;
+        for nama in ["Mode BIOS", "Secure Boot", "TPM"] {
+            assert_eq!(baris(&i, nama), None);
+        }
+    }
+
+    #[test]
     fn galat_beban() {
         let mut h = contoh::hasil();
         h.ram = Uji::Selesai(crate::data::HasilRam {
@@ -1252,6 +1363,9 @@ mod uji {
         rusak.cakram[0].sehat = None;
         rusak.monitor[0].hz_maks = 144;
         rusak.windows_kanal = vec!["Volume:GVLK".into()];
+        rusak.bios_umur_hari = Some(2000);
+        rusak.uefi = Some(false);
+        rusak.tpm = Some(Tpm::Tidak);
         for info in [contoh::info(), rusak, Info::default()] {
             let semua: Vec<_> = SEMUA
                 .iter()

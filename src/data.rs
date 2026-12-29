@@ -80,6 +80,12 @@ pub struct Riwayat {
     pub log_mulai_hari: Option<i64>,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Tpm {
+    Tidak,
+    Versi(u8),
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Info {
     pub komputer: String,
@@ -87,6 +93,10 @@ pub struct Info {
     pub utas: u32,
     pub papan: String,
     pub bios: String,
+    pub bios_umur_hari: Option<i64>,
+    pub uefi: Option<bool>,
+    pub secure_boot: Option<bool>,
+    pub tpm: Option<Tpm>,
     pub ram_mb: u64,
     pub keping: Vec<Keping>,
     pub cakram: Vec<Cakram>,

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 (2026-12-29)
+
+- Shows whether the computer starts in UEFI or Legacy mode, whether Secure Boot is on, and the TPM version (Windows and Linux).
+- Writes the BIOS date as year-month-day, and says when the BIOS is more than three years old.
+
 ## 2.0.2 (2026-12-29)
 
 First public release.

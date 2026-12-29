@@ -41,6 +41,7 @@ The report contains the name of the computer and its parts. Remove the name befo
 | Part | How |
 |---|---|
 | Processor, memory, storage, graphics card, monitor, motherboard | read from the firmware and the system, not from stickers or the advertisement |
+| BIOS | version and age, UEFI or Legacy mode, Secure Boot, TPM version |
 | Engineering sample processors, fake graphics cards | processor name; number of cores and width of the memory bus against a table of real NVIDIA cards |
 | SSD condition | wear, hours, data written and errors, from the drive's own health log |
 | Faults in the last 90 days | sudden shutdowns, blue screens, hardware, SSD and graphics errors in the system log |
@@ -59,6 +60,7 @@ Anything that was not checked is never reported as good. If the computer dies du
 | Load tests | yes | yes | yes |
 | SSD condition | NVMe always, SATA as administrator | as root | passed or failing only |
 | Memory sticks | yes | as root | when macOS reports them |
+| BIOS mode, Secure Boot, TPM | yes | yes | no |
 | Sudden shutdowns, blue screens | yes | no | no |
 | Processor, SSD and graphics faults in the log | yes | when the journal is readable | no |
 | Graphics temperature and power | NVIDIA | NVIDIA | no |
@@ -68,6 +70,7 @@ Anything that was not checked is never reported as good. If the computer dies du
 - A good result lowers the risk. It is not a guarantee.
 - Not tried yet: the sound test, running as administrator, a computer that was activated through KMS, and Linux on a computer with a real graphics card. In the Windows test the laptop had too little free memory, so the memory test was skipped there.
 - Processor temperature is not read. That needs a driver, which does not belong on somebody else's computer. The app measures how much speed drops under load instead.
+- A BIOS password and the other settings inside the BIOS cannot be read. Restart the computer, press Del or F2, and make sure the BIOS opens without a password.
 - Software cannot read the brand or wattage of a power supply. Look at its label.
 - Memory that the system is using is not tested.
 - "Activated" does not prove that a Windows license is official. The app only recognizes volume activation (KMS), which is normal on office computers and unusual at home.

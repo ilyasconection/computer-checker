@@ -36,7 +36,8 @@ use windows::Win32::System::Registry::{
     RRF_RT_REG_SZ, RegCloseKey, RegEnumKeyExW, RegGetValueW, RegOpenKeyExW,
 };
 use windows::Win32::System::SystemInformation::{
-    FIRMWARE_TABLE_PROVIDER, GetSystemFirmwareTable, GlobalMemoryStatusEx, MEMORYSTATUSEX,
+    FIRMWARE_TABLE_PROVIDER, FIRMWARE_TYPE, FirmwareTypeBios, FirmwareTypeUefi, GetFirmwareType,
+    GetSystemFirmwareTable, GlobalMemoryStatusEx, MEMORYSTATUSEX,
 };
 use windows::Win32::System::Threading::{
     GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_BELOW_NORMAL,
@@ -46,7 +47,7 @@ use windows::Win32::UI::WindowsAndMessaging::{MB_ICONERROR, MB_OK, MessageBoxW, 
 use windows::core::{GUID, HRESULT, HSTRING, PCWSTR, PWSTR, w};
 
 use crate::bahasa::Galat;
-use crate::data::{Cakram, Info, JenisCakram, Kesehatan, Monitor, Riwayat, Vga};
+use crate::data::{Cakram, Info, JenisCakram, Kesehatan, Monitor, Riwayat, Tpm, Vga};
 use crate::nvml::Nvml;
 use crate::{smbios, urai};
 
@@ -160,6 +161,31 @@ fn baca_smbios() -> smbios::Smbios {
         let mut b = vec![0u8; n as usize];
         GetSystemFirmwareTable(rsmb, 0, Some(&mut b));
         smbios::urai(b.get(8..).unwrap_or_default())
+    }
+}
+
+fn baca_uefi() -> Option<bool> {
+    let mut jenis = FIRMWARE_TYPE::default();
+    unsafe { GetFirmwareType(&mut jenis) }.ok()?;
+    [(FirmwareTypeUefi, true), (FirmwareTypeBios, false)]
+        .into_iter()
+        .find_map(|(j, uefi)| (j == jenis).then_some(uefi))
+}
+
+fn baca_tpm() -> Option<Tpm> {
+    type Cek = unsafe extern "system" fn(u32, *mut [u32; 4]) -> u32;
+    const TIDAK_ADA: u32 = 0x8028_400F;
+    let mut b = [0u32; 4];
+    let kode = unsafe {
+        let p = pustaka_sistem("tbs.dll")?;
+        let f = p.get::<Cek>(b"Tbsi_GetDeviceInfo\0").ok()?;
+        f(size_of_val(&b) as u32, &mut b)
+    };
+    match (kode, b[1]) {
+        (0, 1) => Some(Tpm::Versi(1)),
+        (0, 2) => Some(Tpm::Versi(2)),
+        (TIDAK_ADA, _) => Some(Tpm::Tidak),
+        _ => None,
     }
 }
 
@@ -710,6 +736,14 @@ pub fn kumpulkan() -> Info {
         utas: std::thread::available_parallelism().map_or(0, |n| n.get() as u32),
         papan: s.papan,
         bios: s.bios,
+        bios_umur_hari: smbios::umur_hari(s.bios_tanggal),
+        uefi: baca_uefi(),
+        secure_boot: reg_angka(
+            r"SYSTEM\CurrentControlSet\Control\SecureBoot\State",
+            "UEFISecureBootEnabled",
+        )
+        .map(|n| n == 1),
+        tpm: baca_tpm(),
         ram_mb: memori_mb().0,
         keping: s.keping,
         cakram: baca_cakram(),

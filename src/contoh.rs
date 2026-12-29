@@ -15,7 +15,11 @@ pub fn info() -> Info {
         prosesor: "Intel(R) Core(TM) i5-14400F".into(),
         utas: 16,
         papan: "Example B760M".into(),
-        bios: "Example 1.20".into(),
+        bios: "Example 1.20, 2026-03-07".into(),
+        bios_umur_hari: Some(290),
+        uefi: Some(true),
+        secure_boot: Some(true),
+        tpm: Some(Tpm::Versi(2)),
         ram_mb: 32600,
         keping: vec![keping("DIMM A2"), keping("DIMM B2")],
         cakram: vec![Cakram {

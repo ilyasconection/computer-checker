@@ -1,9 +1,12 @@
+use chrono::NaiveDate;
+
 use crate::data::Keping;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Smbios {
     pub papan: String,
     pub bios: String,
+    pub bios_tanggal: Option<NaiveDate>,
     pub prosesor: String,
     pub keping: Vec<Keping>,
 }
@@ -95,12 +98,44 @@ fn gabung(bagian: &[String]) -> String {
         .join(" ")
 }
 
+pub fn tanggal(teks: &str) -> Option<NaiveDate> {
+    let b: Vec<u32> = teks
+        .trim()
+        .split('/')
+        .map(|s| s.parse().ok())
+        .collect::<Option<_>>()?;
+    let [bulan, hari, tahun] = b[..] else {
+        return None;
+    };
+    let tahun = match tahun {
+        0..80 => 2000 + tahun,
+        80..100 => 1900 + tahun,
+        _ => tahun,
+    };
+    NaiveDate::from_ymd_opt(tahun as i32, bulan, hari).filter(|_| (1980..2100).contains(&tahun))
+}
+
+pub fn tulis_bios(versi: &str, mentah: &str) -> String {
+    let t = tanggal(mentah).map_or_else(|| mentah.trim().to_string(), |t| t.to_string());
+    [versi.trim(), &t]
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+pub fn umur_hari(tanggal: Option<NaiveDate>) -> Option<i64> {
+    let hari = (chrono::Local::now().date_naive() - tanggal?).num_days();
+    (hari >= 0).then_some(hari)
+}
+
 pub fn urai(tabel: &[u8]) -> Smbios {
     let mut s = Smbios::default();
     for b in pecah(tabel) {
         match b.jenis {
             0 if s.bios.is_empty() => {
-                s.bios = gabung(&[b.kata(5), b.kata(8)]);
+                s.bios = tulis_bios(&b.kata(5), &b.kata(8));
+                s.bios_tanggal = tanggal(&b.kata(8));
             }
             2 if s.papan.is_empty() => {
                 s.papan = gabung(&[b.kata(4), b.kata(5)]);
@@ -193,6 +228,35 @@ mod uji {
         assert_eq!(s.keping[0].mb, 16384);
         assert_eq!(s.keping[0].mts_dipakai, 4800);
         assert_eq!(s.keping[0].nomor, "UD5-6000");
+    }
+
+    #[test]
+    fn tanggal_bios_bulan_dulu() {
+        let mut t = Vec::new();
+        tambah(
+            &mut t,
+            0,
+            &[(4, &[1]), (5, &[2]), (8, &[3])],
+            24,
+            &["AMI", "E1.1D", "03/07/2024"],
+        );
+        let s = urai(&t);
+        assert_eq!(s.bios, "E1.1D, 2024-03-07");
+        assert_eq!(s.bios_tanggal, NaiveDate::from_ymd_opt(2024, 3, 7));
+        assert_eq!(tanggal("12/31/19"), NaiveDate::from_ymd_opt(2019, 12, 31));
+        for salah in [
+            "",
+            "31/12/2019",
+            "2019-12-31",
+            "00/00/0000",
+            "1/2/3/4",
+            "01/01/0200",
+        ] {
+            assert_eq!(tanggal(salah), None, "{salah}");
+        }
+        assert_eq!(tulis_bios("F5", "To be filled"), "F5, To be filled");
+        assert_eq!(tulis_bios("F5", ""), "F5");
+        assert_eq!(umur_hari(NaiveDate::from_ymd_opt(2099, 1, 1)), None);
     }
 
     #[test]

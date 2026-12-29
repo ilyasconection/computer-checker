@@ -7,7 +7,7 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 
 use super::{admin, jalankan, keluaran, nama_komputer};
-use crate::data::{Cakram, Info, JenisCakram, Kesehatan, Monitor, Riwayat, Vga};
+use crate::data::{Cakram, Info, JenisCakram, Kesehatan, Monitor, Riwayat, Tpm, Vga};
 use crate::nvml::Nvml;
 use crate::{smbios, uji_vga, urai};
 
@@ -293,6 +293,36 @@ fn baca_jaringan() -> Vec<String> {
     hasil.into_iter().collect()
 }
 
+fn baca_uefi() -> (Option<bool>, Option<bool>) {
+    let efi = Path::new("/sys/firmware/efi");
+    if efi.exists() {
+        let peubah = efi.join("efivars");
+        let nyala = isi_folder(&peubah.to_string_lossy())
+            .into_iter()
+            .find(|n| n.starts_with("SecureBoot-"))
+            .and_then(|n| std::fs::read(peubah.join(n)).ok())
+            .and_then(|b| b.get(4).map(|n| *n == 1));
+        (Some(true), nyala)
+    } else if Path::new("/sys/class/dmi/id").exists() {
+        (Some(false), None)
+    } else {
+        (None, None)
+    }
+}
+
+fn baca_tpm() -> Option<Tpm> {
+    let tpm = Path::new("/sys/class/tpm/tpm0");
+    if tpm.exists() {
+        return baca(tpm.join("tpm_version_major"))
+            .parse()
+            .ok()
+            .map(Tpm::Versi);
+    }
+    Path::new("/sys/class/dmi/id")
+        .exists()
+        .then_some(Tpm::Tidak)
+}
+
 pub fn kumpulkan() -> Info {
     let mut s = std::fs::read("/sys/firmware/dmi/tables/DMI")
         .map(|b| smbios::urai(&b))
@@ -304,10 +334,11 @@ pub fn kumpulkan() -> Info {
             .into();
     }
     if s.bios.is_empty() {
-        s.bios = format!("{} {}", dmi("bios_version"), dmi("bios_date"))
-            .trim()
-            .into();
+        let mentah = dmi("bios_date");
+        s.bios = smbios::tulis_bios(&dmi("bios_version"), &mentah);
+        s.bios_tanggal = smbios::tanggal(&mentah);
     }
+    let (uefi, secure_boot) = baca_uefi();
     let sistem = baca("/etc/os-release")
         .lines()
         .find_map(|l| l.strip_prefix("PRETTY_NAME="))
@@ -318,6 +349,10 @@ pub fn kumpulkan() -> Info {
         utas: std::thread::available_parallelism().map_or(0, |n| n.get() as u32),
         papan: s.papan,
         bios: s.bios,
+        bios_umur_hari: smbios::umur_hari(s.bios_tanggal),
+        uefi,
+        secure_boot,
+        tpm: baca_tpm(),
         ram_mb: memori_mb().0,
         keping: s.keping,
         cakram: baca_cakram(),
