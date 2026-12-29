@@ -17,7 +17,7 @@ path = "src/main.rs"
 [dependencies]
 bytemuck = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
-eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "wayland", "wgpu", "x11"] }
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "system_fonts", "wayland", "wgpu", "x11"] }
 image = { version = "0.25", default-features = false, features = ["gif", "png"] }
 libloading = "0.8"
 pollster = "1"
