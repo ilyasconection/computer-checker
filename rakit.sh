@@ -5,6 +5,7 @@ export CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-3}
 export RUSTFLAGS="--remap-path-prefix=$HOME=/r --remap-path-prefix=$PWD=/s"
 CACHE=${CACHE:-$HOME/.cache/computer-checker}
 NAMA="Computer Checker"
+VERSI=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
 mkdir -p dist
 
 windows() {
@@ -38,9 +39,24 @@ mac() {
   for u in 16 32 128 256; do sips -z $u $u aset/ikon.png --out "$ikon/icon_${u}x${u}.png" >/dev/null; done
   iconutil -c icns "$ikon" -o "$app/Contents/Resources/ikon.icns"
   cp aset/Info.plist "$app/Contents/Info.plist"
+  for u in CFBundleShortVersionString CFBundleVersion; do plutil -replace $u -string "$VERSI" "$app/Contents/Info.plist"; done
   lipo -create -output "$app/Contents/MacOS/computer-checker" "$CACHE"/mac/*-apple-darwin/release/computer-checker
   codesign --force --sign - "$app"
   ditto -c -k --keepParent "$app" "dist/$NAMA Mac.zip"
+}
+
+coba_mac() {
+  local t=$CACHE/coba
+  rm -rf "$t"; mkdir -p "$t" dist/coba
+  ditto -x -k "dist/$NAMA Mac.zip" "$t"
+  lipo -archs "$t/$NAMA.app/Contents/MacOS/computer-checker"
+  codesign --verify --deep --strict "$t/$NAMA.app"
+  open "$t/$NAMA.app"
+  sleep 12
+  pgrep -x computer-checker
+  screencapture -x dist/coba/layar.png
+  pkill -x computer-checker
+  CARGO_TARGET_DIR=$CACHE/uji cargo test --release --locked --lib cek_sungguhan -- --ignored --nocapture | tee dist/coba/laporan.txt
 }
 
 for s in "${@:-windows linux}"; do for x in $s; do "$x"; done; done

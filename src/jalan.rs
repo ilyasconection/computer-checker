@@ -334,3 +334,35 @@ impl Kerja {
         }
     }
 }
+
+#[cfg(test)]
+mod uji {
+    use super::*;
+    use crate::data::Jawab;
+    use crate::laporan;
+
+    #[test]
+    #[ignore]
+    fn cek_sungguhan() {
+        let k = Kerja::mulai(1);
+        while !kunci(&k.papan).usai {
+            std::thread::sleep(Duration::from_millis(200));
+        }
+        let p = kunci(&k.papan).clone();
+        let info = p.info.expect("no computer data");
+        let jawab: [Jawab; crate::data::MATA] = Default::default();
+        let temuan = nilai::periksa(&info, &p.hasil, &jawab, None);
+        println!(
+            "{}",
+            laporan::teks(&laporan::Isi {
+                info: &info,
+                hasil: &p.hasil,
+                temuan: &temuan,
+                waktu: "",
+                menit: k.menit,
+            })
+        );
+        assert!(matches!(p.hasil.cpu, Uji::Selesai(_)));
+        assert!(!info.prosesor.is_empty() && info.ram_mb > 0);
+    }
+}
