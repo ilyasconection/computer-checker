@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-      - name: Software graphics driver for the screen tests
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers libxkbcommon0
+      - name: Graphics driver and fonts for the screen tests
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers libxkbcommon0 fonts-liberation fonts-noto-cjk
       - name: Rust
         run: rustup toolchain install stable --profile minimal --component rustfmt && rustup default stable
       - name: Format
@@ -33,7 +33,7 @@ jobs:
         include:
           - { system: windows, runner: ubuntu-latest }
           - { system: linux, runner: ubuntu-latest }
-          - { system: mac, runner: macos-latest }
+          - { system: mac, runner: macos-15-intel }
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -57,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-latest, macos-15-intel]
+        runner: [macos-15, macos-15-intel]
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
