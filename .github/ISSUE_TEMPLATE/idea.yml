@@ -1,0 +1,15 @@
+name: Idea
+description: Something the app should check or explain better
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What did you want to find out about the computer?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the app do?
+    validations:
+      required: true

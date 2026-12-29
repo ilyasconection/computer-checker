@@ -1,0 +1,92 @@
+# Computer Checker
+
+[English](README.md) · [Bahasa Indonesia](README.id.md) · 简体中文
+
+买二手电脑，付款之前先检查。从 U 盘打开一个文件，就能看到电脑的配置、过去出过的故障，以及各部件在高负载下是否稳定。无需安装，无需联网，也不会向任何地方发送数据。
+
+| 选择检查时长 | 等待 | 查看结果 |
+|---|---|---|
+| ![起始界面，有三种检查时长](screenshots/start-zh.png) | ![正在检查](screenshots/running-zh.png) | ![检查结果：发现严重问题](screenshots/result-zh.png) |
+
+图中的电脑是虚构的。
+
+## 下载
+
+在 [Releases](https://github.com/ilyasconection/computer-checker/releases/latest) 下载适合您系统的文件。
+
+| 系统 | 文件 | 状态 |
+|---|---|---|
+| Windows，64 位 | `Computer-Checker.exe` | 已在一台带 NVIDIA 显卡的 Windows 11 笔记本上测试 |
+| Linux，64 位，glibc 2.28 或更高 | `Computer-Checker-Linux.tar.gz` | 只在虚拟屏幕上运行过，没有真实显卡 |
+| macOS 11 或更高 | 暂无 | 代码可以编译，但从未在 Mac 上打包或运行过 |
+
+`SHA256SUMS.txt` 是文件的校验值。Windows 上可在 PowerShell 中用 `Get-FileHash Computer-Checker.exe` 对比；Linux 上运行 `sha256sum -c SHA256SUMS.txt`。
+
+### “Windows 已保护你的电脑”
+
+出现这个 SmartScreen 提示，是因为应用没有使用付费证书签名，而且目前下载的人还不多。如果文件来自本项目的 Releases 页面，并且校验值一致，请点击**更多信息**，再点击**仍要运行**。
+
+## 使用方法
+
+1. 把文件复制到 U 盘。Linux 版请先解压。
+2. 请卖家关闭正在使用的程序并接上电源。风扇声音会变大。
+3. 在要买的电脑上打开应用，选择**快速检查**（5 分钟）、**标准检查**（15 分钟）或**全面检查**（30 分钟）。
+4. 完成**人工检查**：屏幕、声音、USB 接口、电源铭牌、外观、购买凭证。
+5. 查看结果。报告保存在应用旁边：`.html` 用来阅读，`.txt` 包含全部数据，可以发给懂电脑的人。
+
+报告中有电脑名称和配置信息。公开发布之前，请先删掉电脑名称。
+
+## 检查内容
+
+| 部件 | 方法 |
+|---|---|
+| 处理器、内存、硬盘、显卡、显示器、主板 | 从固件和系统读取，不看贴纸，也不看广告 |
+| 工程样品处理器、假显卡 | 看处理器名称；把核心数和显存位宽与真实 NVIDIA 显卡的数据表对比 |
+| SSD 状况 | 从硬盘自身的健康记录读取磨损、通电时间、写入量和错误 |
+| 最近 90 天的故障 | 系统日志中的突然断电、蓝屏，以及硬件、SSD 和显卡错误 |
+| Windows 许可证 | 是否已激活，是否通过企业批量许可（KMS）激活 |
+| 内存 | 用固定图案写满空闲内存，读回核对，再取反重复 |
+| 处理器 | 所有线程计算已知答案的题目，并测量速度下降多少 |
+| 显卡和显存 | 运行计算任务并核对结果 |
+| 电源 | 处理器和显卡同时满载 |
+
+没有检查过的项目绝不会显示为正常。如果电脑在测试中突然关机，下次打开应用时会提示。
+
+## 各系统的差别
+
+| | Windows | Linux | macOS |
+|---|---|---|---|
+| 压力测试 | 支持 | 支持 | 支持 |
+| SSD 状况 | NVMe 始终可读，SATA 需要管理员权限 | 需要 root | 只有通过或故障 |
+| 内存条 | 支持 | 需要 root | 取决于 macOS 是否提供 |
+| 突然断电、蓝屏 | 支持 | 不支持 | 不支持 |
+| 日志中的处理器、SSD 和显卡故障 | 支持 | 日志可读时支持 | 不支持 |
+| 显卡温度和功耗 | NVIDIA | NVIDIA | 不支持 |
+
+## 局限
+
+- 结果良好可以降低风险，但不是保证。
+- 尚未试过：声音测试、管理员模式、通过 KMS 激活的电脑，以及在有真实显卡的电脑上运行 Linux 版。在 Windows 上测试时，那台笔记本的可用内存太少，因此跳过了内存测试。
+- 不读取处理器温度。这需要安装驱动，而别人的电脑上不该装驱动。应用改为测量负载下速度下降多少。
+- 软件读不到电源的品牌和功率，请看铭牌。
+- 系统正在使用的内存不会被测试。
+- “已激活”不能证明 Windows 是正版。应用只能识别批量激活（KMS）；这在办公电脑上很正常，在家用电脑上很少见。
+- 假显卡检查只认识 NVIDIA GeForce RTX 30、40、50 系列的部分台式机显卡。其他显卡（包括笔记本显卡）只做压力测试。
+
+## 自行编译
+
+需要 [Rust](https://rustup.rs)。在 Linux 上编译 Windows 版还需要 mingw-w64 和 `rustup target add x86_64-pc-windows-gnu`。
+
+```sh
+cargo run --release        # 编译并在本机打开应用
+cargo test                 # 运行测试
+bash rakit.sh windows      # dist/Computer Checker.exe
+bash rakit.sh linux        # dist/Computer Checker Linux.tar.gz，适用于 glibc 2.28 及以上
+bash rakit.sh mac          # 只能在 Mac 上运行
+```
+
+Linux 包使用 Zig 链接，`rakit.sh` 会把它下载到 `~/.cache/computer-checker` 下的 Python 环境中。代码结构见 [CONTRIBUTING.md](CONTRIBUTING.md)（英文）。
+
+## 许可证
+
+[MIT](LICENSE)。应用所含各个库的许可证见 [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt)。

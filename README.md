@@ -1,0 +1,92 @@
+# Computer Checker
+
+English · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md)
+
+Checks a used computer before you pay for it. Run one file from a flash drive and it shows what is inside, what has gone wrong before, and whether the parts hold up under load. It needs no installation and no internet, and it sends nothing anywhere.
+
+| Choose a check | Wait | Read the result |
+|---|---|---|
+| ![Start screen with three lengths of check](screenshots/start-en.png) | ![Check in progress](screenshots/running-en.png) | ![Result with a serious problem found](screenshots/result-en.png) |
+
+The computer in these pictures is made up.
+
+## Download
+
+Get the file for your system from [Releases](https://github.com/ilyasconection/computer-checker/releases/latest).
+
+| System | File | State |
+|---|---|---|
+| Windows, 64-bit | `Computer-Checker.exe` | tested on a Windows 11 laptop with NVIDIA graphics |
+| Linux, 64-bit, glibc 2.28 or later | `Computer-Checker-Linux.tar.gz` | only run on a virtual screen, without a real graphics card |
+| macOS 11 or later | none yet | the code compiles, but the app has never been built or run on a Mac |
+
+`SHA256SUMS.txt` holds the checksums. On Windows, compare with `Get-FileHash Computer-Checker.exe` in PowerShell; on Linux, run `sha256sum -c SHA256SUMS.txt`.
+
+### "Windows protected your PC"
+
+Windows SmartScreen shows this because the app is not signed with a paid certificate and few people have downloaded it so far. If you got the file from the Releases page here and the checksum matches, choose **More info**, then **Run anyway**.
+
+## Use
+
+1. Copy the file to a flash drive. On Linux, extract the archive first.
+2. Ask the seller to close their work and plug in the charger. The fans will get loud.
+3. Open the app on the computer you want to buy and choose **Quick check** (5 min), **Standard check** (15 min) or **Full check** (30 min).
+4. Go through **Check by eye**: screen, sound, USB ports, power supply label, condition, receipt.
+5. Read the result. A report is saved next to the app: `.html` to read, `.txt` with all the data to send to someone who knows computers.
+
+The report contains the name of the computer and its parts. Remove the name before you post a report in public.
+
+## What it checks
+
+| Part | How |
+|---|---|
+| Processor, memory, storage, graphics card, monitor, motherboard | read from the firmware and the system, not from stickers or the advertisement |
+| Engineering sample processors, fake graphics cards | processor name; number of cores and width of the memory bus against a table of real NVIDIA cards |
+| SSD condition | wear, hours, data written and errors, from the drive's own health log |
+| Faults in the last 90 days | sudden shutdowns, blue screens, hardware, SSD and graphics errors in the system log |
+| Windows license | whether Windows is activated, and whether through a company volume license (KMS) |
+| Memory | fills the free memory with patterns, reads them back, then inverts them |
+| Processor | every thread computes something with a known answer; the drop in speed is measured |
+| Graphics card and its memory | compute work whose result is checked |
+| Power supply | processor and graphics card at full load together |
+
+Anything that was not checked is never reported as good. If the computer dies during a test, the app says so the next time you open it.
+
+## Differences between systems
+
+| | Windows | Linux | macOS |
+|---|---|---|---|
+| Load tests | yes | yes | yes |
+| SSD condition | NVMe always, SATA as administrator | as root | passed or failing only |
+| Memory sticks | yes | as root | when macOS reports them |
+| Sudden shutdowns, blue screens | yes | no | no |
+| Processor, SSD and graphics faults in the log | yes | when the journal is readable | no |
+| Graphics temperature and power | NVIDIA | NVIDIA | no |
+
+## Limits
+
+- A good result lowers the risk. It is not a guarantee.
+- Not tried yet: the sound test, running as administrator, a computer that was activated through KMS, and Linux on a computer with a real graphics card. In the Windows test the laptop had too little free memory, so the memory test was skipped there.
+- Processor temperature is not read. That needs a driver, which does not belong on somebody else's computer. The app measures how much speed drops under load instead.
+- Software cannot read the brand or wattage of a power supply. Look at its label.
+- Memory that the system is using is not tested.
+- "Activated" does not prove that a Windows license is official. The app only recognizes volume activation (KMS), which is normal on office computers and unusual at home.
+- The fake card check only knows desktop NVIDIA GeForce cards of the RTX 30, 40 and 50 series, and not all of them. Every other card, including laptop cards, is only tested under load.
+
+## Build
+
+You need [Rust](https://rustup.rs). To build the Windows version on Linux, you also need mingw-w64 and `rustup target add x86_64-pc-windows-gnu`.
+
+```sh
+cargo run --release        # build and open the app on this computer
+cargo test                 # run the tests
+bash rakit.sh windows      # dist/Computer Checker.exe
+bash rakit.sh linux        # dist/Computer Checker Linux.tar.gz, for glibc 2.28 and later
+bash rakit.sh mac          # only on a Mac
+```
+
+The Linux package is linked with Zig, which `rakit.sh` downloads into a Python environment under `~/.cache/computer-checker`. See [CONTRIBUTING.md](CONTRIBUTING.md) for a map of the code.
+
+## License
+
+[MIT](LICENSE). The licenses of the libraries inside the app are in [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
