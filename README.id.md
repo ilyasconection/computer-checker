@@ -1,30 +1,36 @@
+<img src="aset/logo.gif" width="112" alt="">
+
 # Computer Checker
 
 [English](README.md) · Bahasa Indonesia · [简体中文](README.zh-CN.md)
 
 Memeriksa komputer bekas sebelum Anda membayarnya. Buka satu berkas dari flashdisk, lalu terlihat isi komputernya, kerusakan yang pernah terjadi, dan apakah komponennya kuat saat dipakai berat. Tidak perlu dipasang, tidak perlu internet, dan tidak mengirim apa pun ke mana pun.
 
+## Unduh
+
+[![Unduh untuk Windows](https://img.shields.io/badge/Unduh-Windows-blue?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) [![Unduh untuk Linux](https://img.shields.io/badge/Unduh-Linux-gray?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz)
+
+| Komputer yang mau dicek | Berkas | Lalu |
+|---|---|---|
+| **Windows** 10 atau 11 | [Computer-Checker-Windows.exe](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) | buka |
+| **Linux**, 64-bit Intel atau AMD | [Computer-Checker-Linux.tar.gz](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz) | ekstrak, lalu buka `computer-checker` |
+| **Mac** | belum tersedia | |
+
+Ragu? Ambil yang Windows. Pilih menurut komputer yang mau dicek, bukan komputer yang dipakai mengunduh.
+
+Berkas lain di halaman [Releases](https://github.com/ilyasconection/computer-checker/releases/latest) tidak diperlukan untuk memakai aplikasinya: `SHA256SUMS.txt` untuk [memeriksa hasil unduhan](#memeriksa-hasil-unduhan), dan "Source code" untuk programmer.
+
+### "Windows melindungi PC Anda"
+
+Windows menampilkan ini karena aplikasinya tidak ditandatangani dengan sertifikat berbayar dan pengunduhnya masih sedikit. Kalau berkasnya dari tautan di atas, pilih **Info selengkapnya**, lalu **Tetap jalankan**.
+
+## Tampilannya
+
 | Pilih lama cek | Tunggu | Baca hasilnya |
 |---|---|---|
 | ![Layar awal dengan tiga pilihan lama cek](screenshots/start-id.png) | ![Pemeriksaan sedang berjalan](screenshots/running-id.png) | ![Hasil dengan satu masalah berat](screenshots/result-id.png) |
 
 Komputer di gambar ini karangan.
-
-## Unduh
-
-Ambil berkas untuk sistem Anda di [Releases](https://github.com/ilyasconection/computer-checker/releases/latest).
-
-| Sistem | Berkas | Keadaan |
-|---|---|---|
-| Windows, 64-bit | `Computer-Checker.exe` | sudah diuji di laptop Windows 11 dengan VGA NVIDIA |
-| Linux, 64-bit, glibc 2.28 atau lebih baru | `Computer-Checker-Linux.tar.gz` | baru dijalankan di layar virtual, tanpa VGA sungguhan |
-| macOS 11 atau lebih baru | belum ada | kodenya lolos kompilasi, tetapi aplikasinya belum pernah dirakit atau dijalankan di Mac |
-
-`SHA256SUMS.txt` berisi sidik jari berkasnya. Di Windows, bandingkan dengan `Get-FileHash Computer-Checker.exe` di PowerShell; di Linux, jalankan `sha256sum -c SHA256SUMS.txt`.
-
-### "Windows melindungi PC Anda"
-
-Windows SmartScreen menampilkan ini karena aplikasinya tidak ditandatangani dengan sertifikat berbayar dan pengunduhnya masih sedikit. Kalau berkasnya dari halaman Releases di sini dan sidik jarinya cocok, pilih **Info selengkapnya**, lalu **Tetap jalankan**.
 
 ## Cara pakai
 
@@ -55,7 +61,7 @@ Yang belum diperiksa tidak pernah ditulis baik. Kalau komputernya mati di tengah
 
 ## Beda tiap sistem
 
-| | Windows | Linux | macOS |
+| | Windows | Linux | macOS (belum dirilis) |
 |---|---|---|---|
 | Uji beban | ya | ya | ya |
 | Kondisi SSD | NVMe selalu, SATA sebagai administrator | sebagai root | hanya lolos atau gagal |
@@ -64,6 +70,18 @@ Yang belum diperiksa tidak pernah ditulis baik. Kalau komputernya mati di tengah
 | Mati mendadak, layar biru | ya | tidak | tidak |
 | Galat prosesor, SSD, dan VGA di catatan sistem | ya | bila jurnalnya terbaca | tidak |
 | Suhu dan daya VGA | NVIDIA | NVIDIA | tidak |
+
+## Yang sudah diuji
+
+| Sistem | Keadaan |
+|---|---|
+| Windows | sudah diuji di laptop Windows 11 dengan VGA NVIDIA; belum dicoba di Windows 10 |
+| Linux, glibc 2.28 atau lebih baru | baru dijalankan di layar virtual, tanpa VGA sungguhan |
+| macOS 11 atau lebih baru | kodenya lolos kompilasi, tetapi aplikasinya belum pernah dirakit atau dijalankan di Mac |
+
+### Memeriksa hasil unduhan
+
+`SHA256SUMS.txt` berisi sidik jari berkasnya. Di Windows, bandingkan dengan `Get-FileHash Computer-Checker-Windows.exe` di PowerShell; di Linux, jalankan `sha256sum -c --ignore-missing SHA256SUMS.txt`.
 
 ## Batasnya
 

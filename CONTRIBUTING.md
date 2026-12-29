@@ -35,4 +35,6 @@ Names in the code are Indonesian.
 | `src/uji_ram.rs`, `src/uji_cpu.rs`, `src/uji_ssd.rs`, `src/uji_vga.rs`, `src/beban.wgsl` | load tests |
 | `src/uji_layar.rs`, `src/contoh.rs` | screen tests and their made-up computer |
 
-To use an animated logo, put `logo.gif` in `aset/` and build again.
+The app shows `aset/logo.gif`. Without that file it shows `aset/ikon.png`.
+
+`.github/workflows/check.yml` runs the tests and builds all three packages. `cargo test cek_sungguhan -- --ignored --nocapture` runs a real check of one minute without a window and prints the report.

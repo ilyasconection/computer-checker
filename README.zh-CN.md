@@ -1,30 +1,36 @@
+<img src="aset/logo.gif" width="112" alt="">
+
 # Computer Checker
 
 [English](README.md) · [Bahasa Indonesia](README.id.md) · 简体中文
 
 买二手电脑，付款之前先检查。从 U 盘打开一个文件，就能看到电脑的配置、过去出过的故障，以及各部件在高负载下是否稳定。无需安装，无需联网，也不会向任何地方发送数据。
 
+## 下载
+
+[![下载 Windows 版](https://img.shields.io/badge/下载-Windows-blue?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) [![下载 Linux 版](https://img.shields.io/badge/下载-Linux-gray?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz)
+
+| 要检查的电脑 | 文件 | 然后 |
+|---|---|---|
+| **Windows** 10 或 11 | [Computer-Checker-Windows.exe](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) | 直接打开 |
+| **Linux**，64 位 Intel 或 AMD | [Computer-Checker-Linux.tar.gz](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz) | 解压后打开 `computer-checker` |
+| **Mac** | 暂无 | |
+
+不确定选哪个？请下载 Windows 版。请按要检查的那台电脑来选，而不是按正在下载的这台。
+
+[Releases](https://github.com/ilyasconection/computer-checker/releases/latest) 页面上的其他文件不需要下载：`SHA256SUMS.txt` 用于[核对下载的文件](#核对下载的文件)，“Source code” 是给程序员的。
+
+### “Windows 已保护你的电脑”
+
+出现这个提示，是因为应用没有使用付费证书签名，而且目前下载的人还不多。如果文件来自上面的链接，请点击**更多信息**，再点击**仍要运行**。
+
+## 界面
+
 | 选择检查时长 | 等待 | 查看结果 |
 |---|---|---|
 | ![起始界面，有三种检查时长](screenshots/start-zh.png) | ![正在检查](screenshots/running-zh.png) | ![检查结果：发现严重问题](screenshots/result-zh.png) |
 
 图中的电脑是虚构的。
-
-## 下载
-
-在 [Releases](https://github.com/ilyasconection/computer-checker/releases/latest) 下载适合您系统的文件。
-
-| 系统 | 文件 | 状态 |
-|---|---|---|
-| Windows，64 位 | `Computer-Checker.exe` | 已在一台带 NVIDIA 显卡的 Windows 11 笔记本上测试 |
-| Linux，64 位，glibc 2.28 或更高 | `Computer-Checker-Linux.tar.gz` | 只在虚拟屏幕上运行过，没有真实显卡 |
-| macOS 11 或更高 | 暂无 | 代码可以编译，但从未在 Mac 上打包或运行过 |
-
-`SHA256SUMS.txt` 是文件的校验值。Windows 上可在 PowerShell 中用 `Get-FileHash Computer-Checker.exe` 对比；Linux 上运行 `sha256sum -c SHA256SUMS.txt`。
-
-### “Windows 已保护你的电脑”
-
-出现这个 SmartScreen 提示，是因为应用没有使用付费证书签名，而且目前下载的人还不多。如果文件来自本项目的 Releases 页面，并且校验值一致，请点击**更多信息**，再点击**仍要运行**。
 
 ## 使用方法
 
@@ -55,7 +61,7 @@
 
 ## 各系统的差别
 
-| | Windows | Linux | macOS |
+| | Windows | Linux | macOS（尚未发布） |
 |---|---|---|---|
 | 压力测试 | 支持 | 支持 | 支持 |
 | SSD 状况 | NVMe 始终可读，SATA 需要管理员权限 | 需要 root | 只有通过或故障 |
@@ -64,6 +70,18 @@
 | 突然断电、蓝屏 | 支持 | 不支持 | 不支持 |
 | 日志中的处理器、SSD 和显卡故障 | 支持 | 日志可读时支持 | 不支持 |
 | 显卡温度和功耗 | NVIDIA | NVIDIA | 不支持 |
+
+## 测试情况
+
+| 系统 | 状态 |
+|---|---|
+| Windows | 已在一台带 NVIDIA 显卡的 Windows 11 笔记本上测试；尚未在 Windows 10 上试过 |
+| Linux，glibc 2.28 或更高 | 只在虚拟屏幕上运行过，没有真实显卡 |
+| macOS 11 或更高 | 代码可以编译，但从未在 Mac 上打包或运行过 |
+
+### 核对下载的文件
+
+`SHA256SUMS.txt` 是文件的校验值。Windows 上可在 PowerShell 中用 `Get-FileHash Computer-Checker-Windows.exe` 对比；Linux 上运行 `sha256sum -c --ignore-missing SHA256SUMS.txt`。
 
 ## 局限
 

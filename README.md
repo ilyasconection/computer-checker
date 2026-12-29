@@ -1,30 +1,36 @@
+<img src="aset/logo.gif" width="112" alt="">
+
 # Computer Checker
 
 English · [Bahasa Indonesia](README.id.md) · [简体中文](README.zh-CN.md)
 
 Checks a used computer before you pay for it. Run one file from a flash drive and it shows what is inside, what has gone wrong before, and whether the parts hold up under load. It needs no installation and no internet, and it sends nothing anywhere.
 
+## Download
+
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-blue?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) [![Download for Linux](https://img.shields.io/badge/Download-Linux-gray?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz)
+
+| The computer you want to check | File | Then |
+|---|---|---|
+| **Windows** 10 or 11 | [Computer-Checker-Windows.exe](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) | open it |
+| **Linux**, 64-bit Intel or AMD | [Computer-Checker-Linux.tar.gz](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz) | extract it, then open `computer-checker` |
+| **Mac** | not available yet | |
+
+Not sure? Take the Windows file. Choose by the computer you want to check, not by the one you are downloading with.
+
+The other files on the [Releases](https://github.com/ilyasconection/computer-checker/releases/latest) page are not needed to use the app: `SHA256SUMS.txt` is for [checking the download](#check-the-download), and "Source code" is for programmers.
+
+### "Windows protected your PC"
+
+Windows shows this because the app is not signed with a paid certificate and few people have downloaded it so far. If you got the file from the links above, choose **More info**, then **Run anyway**.
+
+## What it looks like
+
 | Choose a check | Wait | Read the result |
 |---|---|---|
 | ![Start screen with three lengths of check](screenshots/start-en.png) | ![Check in progress](screenshots/running-en.png) | ![Result with a serious problem found](screenshots/result-en.png) |
 
 The computer in these pictures is made up.
-
-## Download
-
-Get the file for your system from [Releases](https://github.com/ilyasconection/computer-checker/releases/latest).
-
-| System | File | State |
-|---|---|---|
-| Windows, 64-bit | `Computer-Checker.exe` | tested on a Windows 11 laptop with NVIDIA graphics |
-| Linux, 64-bit, glibc 2.28 or later | `Computer-Checker-Linux.tar.gz` | only run on a virtual screen, without a real graphics card |
-| macOS 11 or later | none yet | the code compiles, but the app has never been built or run on a Mac |
-
-`SHA256SUMS.txt` holds the checksums. On Windows, compare with `Get-FileHash Computer-Checker.exe` in PowerShell; on Linux, run `sha256sum -c SHA256SUMS.txt`.
-
-### "Windows protected your PC"
-
-Windows SmartScreen shows this because the app is not signed with a paid certificate and few people have downloaded it so far. If you got the file from the Releases page here and the checksum matches, choose **More info**, then **Run anyway**.
 
 ## Use
 
@@ -55,7 +61,7 @@ Anything that was not checked is never reported as good. If the computer dies du
 
 ## Differences between systems
 
-| | Windows | Linux | macOS |
+| | Windows | Linux | macOS (not released yet) |
 |---|---|---|---|
 | Load tests | yes | yes | yes |
 | SSD condition | NVMe always, SATA as administrator | as root | passed or failing only |
@@ -64,6 +70,18 @@ Anything that was not checked is never reported as good. If the computer dies du
 | Sudden shutdowns, blue screens | yes | no | no |
 | Processor, SSD and graphics faults in the log | yes | when the journal is readable | no |
 | Graphics temperature and power | NVIDIA | NVIDIA | no |
+
+## What was tested
+
+| System | State |
+|---|---|
+| Windows | tested on a Windows 11 laptop with NVIDIA graphics; not yet tried on Windows 10 |
+| Linux, glibc 2.28 or later | only run on a virtual screen, without a real graphics card |
+| macOS 11 or later | the code compiles, but the app has never been built or run on a Mac |
+
+### Check the download
+
+`SHA256SUMS.txt` holds the checksums. On Windows, compare with `Get-FileHash Computer-Checker-Windows.exe` in PowerShell; on Linux, run `sha256sum -c --ignore-missing SHA256SUMS.txt`.
 
 ## Limits
 

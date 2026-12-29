@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0 (2026-12-29)
+
+- The icon in the app moves.
+- The downloads carry the name of the system: `Computer-Checker-Windows.exe` and `Computer-Checker-Linux.tar.gz`.
+
 ## 2.1.0 (2026-12-29)
 
 - Shows whether the computer starts in UEFI or Legacy mode, whether Secure Boot is on, and the TPM version (Windows and Linux).
