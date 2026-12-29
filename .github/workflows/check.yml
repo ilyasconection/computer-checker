@@ -1,0 +1,76 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Software graphics driver for the screen tests
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers libxkbcommon0
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt && rustup default stable
+      - name: Format
+        run: cargo fmt --check
+      - name: Tests
+        run: cargo test --locked -- --test-threads=1
+
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: windows, runner: ubuntu-latest }
+          - { system: linux, runner: ubuntu-latest }
+          - { system: mac, runner: macos-latest }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Tools for building Windows programs
+        if: matrix.system == 'windows'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc-mingw-w64-x86-64
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal && rustup default stable
+          if [ "${{ matrix.system }}" = windows ]; then rustup target add x86_64-pc-windows-gnu; fi
+      - name: Build
+        run: bash rakit.sh ${{ matrix.system }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.system }}
+          path: dist/
+          if-no-files-found: error
+
+  try-mac:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mac
+          path: dist/
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Open the app and run a short check
+        run: bash rakit.sh coba_mac
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: try-${{ matrix.runner }}
+          path: dist/coba/
