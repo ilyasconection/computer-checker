@@ -8,13 +8,13 @@
 
 ## 下载
 
-[![下载 Windows 版](https://img.shields.io/badge/下载-Windows-blue?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) [![下载 Linux 版](https://img.shields.io/badge/下载-Linux-gray?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz)
+[![下载 Windows 版](https://img.shields.io/badge/下载-Windows-blue?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) [![下载 Linux 版](https://img.shields.io/badge/下载-Linux-gray?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz) [![下载 Mac 版](https://img.shields.io/badge/下载-Mac-black?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Mac.zip)
 
 | 要检查的电脑 | 文件 | 然后 |
 |---|---|---|
 | **Windows** 10 或 11 | [Computer-Checker-Windows.exe](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) | 直接打开 |
 | **Linux**，64 位 Intel 或 AMD | [Computer-Checker-Linux.tar.gz](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz) | 解压后打开 `computer-checker` |
-| **Mac** | 暂无 | |
+| **Mac**，macOS 11 或更高 | [Computer-Checker-Mac.zip](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Mac.zip) | 双击解压，然后打开 `Computer Checker` |
 
 不确定选哪个？请下载 Windows 版。请按要检查的那台电脑来选，而不是按正在下载的这台。
 
@@ -23,6 +23,10 @@
 ### “Windows 已保护你的电脑”
 
 出现这个提示，是因为应用没有使用付费证书签名，而且目前下载的人还不多。如果文件来自上面的链接，请点击**更多信息**，再点击**仍要运行**。
+
+### Mac：“Apple 无法验证”
+
+应用没有在 Apple 注册，因为注册需要每年付费。如果文件来自上面的链接，请先尝试打开一次应用并关闭提示，然后打开**系统设置**、**隐私与安全性**，向下滚动到**安全性**，点击**仍要打开**。这个按钮在尝试打开后大约保留一小时。
 
 ## 界面
 
@@ -34,11 +38,11 @@
 
 ## 使用方法
 
-1. 把文件复制到 U 盘。Linux 版请先解压。
+1. 把文件复制到 U 盘。Linux 版和 Mac 版请先解压。
 2. 请卖家关闭正在使用的程序并接上电源。风扇声音会变大。
 3. 在要买的电脑上打开应用，选择**快速检查**（5 分钟）、**标准检查**（15 分钟）或**全面检查**（30 分钟）。
 4. 完成**人工检查**：屏幕、声音、USB 接口、电源铭牌、外观、购买凭证。
-5. 查看结果。报告保存在应用旁边：`.html` 用来阅读，`.txt` 包含全部数据，可以发给懂电脑的人。
+5. 查看结果。报告保存在应用旁边；如果那里无法写入，则保存在“文稿”文件夹：`.html` 用来阅读，`.txt` 包含全部数据，可以发给懂电脑的人。
 
 报告中有电脑名称和配置信息。公开发布之前，请先删掉电脑名称。
 
@@ -61,7 +65,7 @@
 
 ## 各系统的差别
 
-| | Windows | Linux | macOS（尚未发布） |
+| | Windows | Linux | macOS |
 |---|---|---|---|
 | 压力测试 | 支持 | 支持 | 支持 |
 | SSD 状况 | NVMe 始终可读，SATA 需要管理员权限 | 需要 root | 只有通过或故障 |
@@ -77,11 +81,11 @@
 |---|---|
 | Windows | 已在一台带 NVIDIA 显卡的 Windows 11 笔记本上测试；尚未在 Windows 10 上试过 |
 | Linux，glibc 2.28 或更高 | 只在虚拟屏幕上运行过，没有真实显卡 |
-| macOS 11 或更高 | 代码可以编译，但从未在 Mac 上打包或运行过 |
+| macOS 11 或更高 | 已在虚拟的 macOS 15 电脑（Intel 和 Apple 芯片）上完成一分钟检查；尚未在真实 Mac 或其他 macOS 版本上试过 |
 
 ### 核对下载的文件
 
-`SHA256SUMS.txt` 是文件的校验值。Windows 上可在 PowerShell 中用 `Get-FileHash Computer-Checker-Windows.exe` 对比；Linux 上运行 `sha256sum -c --ignore-missing SHA256SUMS.txt`。
+`SHA256SUMS.txt` 是文件的校验值。Windows 上可在 PowerShell 中用 `Get-FileHash Computer-Checker-Windows.exe` 对比；Linux 上运行 `sha256sum -c --ignore-missing SHA256SUMS.txt`；Mac 上可用 `shasum -a 256 Computer-Checker-Mac.zip` 对比。
 
 ## 局限
 

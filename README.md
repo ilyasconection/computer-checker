@@ -8,13 +8,13 @@ Checks a used computer before you pay for it. Run one file from a flash drive an
 
 ## Download
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows-blue?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) [![Download for Linux](https://img.shields.io/badge/Download-Linux-gray?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-blue?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) [![Download for Linux](https://img.shields.io/badge/Download-Linux-gray?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz) [![Download for Mac](https://img.shields.io/badge/Download-Mac-black?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Mac.zip)
 
 | The computer you want to check | File | Then |
 |---|---|---|
 | **Windows** 10 or 11 | [Computer-Checker-Windows.exe](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) | open it |
 | **Linux**, 64-bit Intel or AMD | [Computer-Checker-Linux.tar.gz](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz) | extract it, then open `computer-checker` |
-| **Mac** | not available yet | |
+| **Mac**, macOS 11 or later | [Computer-Checker-Mac.zip](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Mac.zip) | double-click it, then open `Computer Checker` |
 
 Not sure? Take the Windows file. Choose by the computer you want to check, not by the one you are downloading with.
 
@@ -23,6 +23,10 @@ The other files on the [Releases](https://github.com/ilyasconection/computer-che
 ### "Windows protected your PC"
 
 Windows shows this because the app is not signed with a paid certificate and few people have downloaded it so far. If you got the file from the links above, choose **More info**, then **Run anyway**.
+
+### Mac: "Apple could not verify"
+
+The app is not registered with Apple, which costs money every year. If you got the file from the links above, try to open the app once and close the warning. Then open **System Settings**, **Privacy & Security**, scroll down to **Security** and choose **Open Anyway**. The button stays there for about an hour after you tried.
 
 ## What it looks like
 
@@ -34,11 +38,11 @@ The computer in these pictures is made up.
 
 ## Use
 
-1. Copy the file to a flash drive. On Linux, extract the archive first.
+1. Copy the file to a flash drive. On Linux and Mac, extract it first.
 2. Ask the seller to close their work and plug in the charger. The fans will get loud.
 3. Open the app on the computer you want to buy and choose **Quick check** (5 min), **Standard check** (15 min) or **Full check** (30 min).
 4. Go through **Check by eye**: screen, sound, USB ports, power supply label, condition, receipt.
-5. Read the result. A report is saved next to the app: `.html` to read, `.txt` with all the data to send to someone who knows computers.
+5. Read the result. A report is saved next to the app, or in Documents if that place cannot be written to: `.html` to read, `.txt` with all the data to send to someone who knows computers.
 
 The report contains the name of the computer and its parts. Remove the name before you post a report in public.
 
@@ -61,7 +65,7 @@ Anything that was not checked is never reported as good. If the computer dies du
 
 ## Differences between systems
 
-| | Windows | Linux | macOS (not released yet) |
+| | Windows | Linux | macOS |
 |---|---|---|---|
 | Load tests | yes | yes | yes |
 | SSD condition | NVMe always, SATA as administrator | as root | passed or failing only |
@@ -77,11 +81,11 @@ Anything that was not checked is never reported as good. If the computer dies du
 |---|---|
 | Windows | tested on a Windows 11 laptop with NVIDIA graphics; not yet tried on Windows 10 |
 | Linux, glibc 2.28 or later | only run on a virtual screen, without a real graphics card |
-| macOS 11 or later | the code compiles, but the app has never been built or run on a Mac |
+| macOS 11 or later | a one-minute check ran on virtual macOS 15 computers, Intel and Apple silicon; not yet tried on a real Mac or another macOS version |
 
 ### Check the download
 
-`SHA256SUMS.txt` holds the checksums. On Windows, compare with `Get-FileHash Computer-Checker-Windows.exe` in PowerShell; on Linux, run `sha256sum -c --ignore-missing SHA256SUMS.txt`.
+`SHA256SUMS.txt` holds the checksums. On Windows, compare with `Get-FileHash Computer-Checker-Windows.exe` in PowerShell; on Linux, run `sha256sum -c --ignore-missing SHA256SUMS.txt`; on a Mac, compare with `shasum -a 256 Computer-Checker-Mac.zip`.
 
 ## Limits
 
