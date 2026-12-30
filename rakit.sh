@@ -52,11 +52,15 @@ coba_mac() {
   ditto -x -k "dist/$NAMA Mac.zip" "$t"
   lipo -archs "$t/$NAMA.app/Contents/MacOS/computer-checker"
   codesign --verify --deep --strict "$t/$NAMA.app"
-  open "$t/$NAMA.app"
-  sleep 12
-  pgrep -x computer-checker
-  screencapture -x dist/coba/layar.png
-  pkill -x computer-checker
+  local b; for b in En Zh; do
+    echo "{\"bahasa\":\"$b\"}" > "$t/computer-checker-settings.json"
+    open "$t/$NAMA.app"
+    sleep 12
+    pgrep -x computer-checker
+    screencapture -x "dist/coba/layar-$b.png"
+    pkill -x computer-checker
+    sleep 2
+  done
   CARGO_TARGET_DIR=$CACHE/uji cargo test --release --locked --lib cek_sungguhan -- --ignored --nocapture | tee dist/coba/laporan.txt
 }
 

@@ -162,6 +162,10 @@ fn pasang_huruf(ctx: &Context) {
             format!(r"{windows}\Fonts\seguisb.ttf"),
         ),
         (
+            "/System/Library/Fonts/Supplemental/Arial.ttf".into(),
+            "/System/Library/Fonts/Supplemental/Arial Bold.ttf".into(),
+        ),
+        (
             format!("{liberation}-Regular.ttf"),
             format!("{liberation}-Bold.ttf"),
         ),
