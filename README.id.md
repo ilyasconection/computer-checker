@@ -8,13 +8,13 @@ Memeriksa komputer bekas sebelum Anda membayarnya. Buka satu berkas dari flashdi
 
 ## Unduh
 
-[![Unduh untuk Windows](https://img.shields.io/badge/Unduh-Windows-blue?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) [![Unduh untuk Linux](https://img.shields.io/badge/Unduh-Linux-gray?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz)
+[![Unduh untuk Windows](https://img.shields.io/badge/Unduh-Windows-blue?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) [![Unduh untuk Linux](https://img.shields.io/badge/Unduh-Linux-gray?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz) [![Unduh untuk Mac](https://img.shields.io/badge/Unduh-Mac-black?style=for-the-badge)](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Mac.zip)
 
 | Komputer yang mau dicek | Berkas | Lalu |
 |---|---|---|
 | **Windows** 10 atau 11 | [Computer-Checker-Windows.exe](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Windows.exe) | buka |
 | **Linux**, 64-bit Intel atau AMD | [Computer-Checker-Linux.tar.gz](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Linux.tar.gz) | ekstrak, lalu buka `computer-checker` |
-| **Mac** | belum tersedia | |
+| **Mac**, macOS 11 atau lebih baru | [Computer-Checker-Mac.zip](https://github.com/ilyasconection/computer-checker/releases/latest/download/Computer-Checker-Mac.zip) | klik dua kali, lalu buka `Computer Checker` |
 
 Ragu? Ambil yang Windows. Pilih menurut komputer yang mau dicek, bukan komputer yang dipakai mengunduh.
 
@@ -23,6 +23,10 @@ Berkas lain di halaman [Releases](https://github.com/ilyasconection/computer-che
 ### "Windows melindungi PC Anda"
 
 Windows menampilkan ini karena aplikasinya tidak ditandatangani dengan sertifikat berbayar dan pengunduhnya masih sedikit. Kalau berkasnya dari tautan di atas, pilih **Info selengkapnya**, lalu **Tetap jalankan**.
+
+### Mac: "Apple tidak dapat memverifikasi"
+
+Aplikasinya tidak didaftarkan ke Apple karena pendaftarannya berbayar tiap tahun. Kalau berkasnya dari tautan di atas, coba buka aplikasinya sekali lalu tutup peringatannya. Setelah itu buka **Pengaturan Sistem**, **Privasi & Keamanan**, gulir ke **Keamanan**, lalu pilih **Tetap Buka**. Tombolnya ada sekitar satu jam sejak aplikasinya dicoba dibuka.
 
 ## Tampilannya
 
@@ -34,11 +38,11 @@ Komputer di gambar ini karangan.
 
 ## Cara pakai
 
-1. Salin berkasnya ke flashdisk. Di Linux, ekstrak dulu arsipnya.
+1. Salin berkasnya ke flashdisk. Di Linux dan Mac, ekstrak dulu.
 2. Minta penjual menutup pekerjaannya dan memasang pengisi daya. Kipasnya akan berisik.
 3. Buka aplikasinya di komputer yang mau dibeli, lalu pilih **Cek singkat** (5 menit), **Cek sedang** (15 menit), atau **Cek lengkap** (30 menit).
 4. Kerjakan **Cek dengan mata**: layar, suara, port USB, label PSU, kondisi fisik, nota.
-5. Baca hasilnya. Laporan tersimpan di sebelah aplikasinya: `.html` untuk dibaca, `.txt` berisi semua data untuk dikirim ke orang yang paham komputer.
+5. Baca hasilnya. Laporan tersimpan di sebelah aplikasinya, atau di Documents bila tempat itu tidak bisa ditulisi: `.html` untuk dibaca, `.txt` berisi semua data untuk dikirim ke orang yang paham komputer.
 
 Laporan memuat nama komputer dan komponennya. Hapus namanya sebelum laporan diunggah ke tempat umum.
 
@@ -61,7 +65,7 @@ Yang belum diperiksa tidak pernah ditulis baik. Kalau komputernya mati di tengah
 
 ## Beda tiap sistem
 
-| | Windows | Linux | macOS (belum dirilis) |
+| | Windows | Linux | macOS |
 |---|---|---|---|
 | Uji beban | ya | ya | ya |
 | Kondisi SSD | NVMe selalu, SATA sebagai administrator | sebagai root | hanya lolos atau gagal |
@@ -77,11 +81,11 @@ Yang belum diperiksa tidak pernah ditulis baik. Kalau komputernya mati di tengah
 |---|---|
 | Windows | sudah diuji di laptop Windows 11 dengan VGA NVIDIA; belum dicoba di Windows 10 |
 | Linux, glibc 2.28 atau lebih baru | baru dijalankan di layar virtual, tanpa VGA sungguhan |
-| macOS 11 atau lebih baru | kodenya lolos kompilasi, tetapi aplikasinya belum pernah dirakit atau dijalankan di Mac |
+| macOS 11 atau lebih baru | pemeriksaan satu menit sudah dijalankan di komputer virtual macOS 15, Intel dan Apple silicon; belum dicoba di Mac sungguhan atau versi macOS lain |
 
 ### Memeriksa hasil unduhan
 
-`SHA256SUMS.txt` berisi sidik jari berkasnya. Di Windows, bandingkan dengan `Get-FileHash Computer-Checker-Windows.exe` di PowerShell; di Linux, jalankan `sha256sum -c --ignore-missing SHA256SUMS.txt`.
+`SHA256SUMS.txt` berisi sidik jari berkasnya. Di Windows, bandingkan dengan `Get-FileHash Computer-Checker-Windows.exe` di PowerShell; di Linux, jalankan `sha256sum -c --ignore-missing SHA256SUMS.txt`; di Mac, bandingkan dengan `shasum -a 256 Computer-Checker-Mac.zip`.
 
 ## Batasnya
 
