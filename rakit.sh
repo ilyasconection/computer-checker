@@ -61,6 +61,7 @@ coba_mac() {
     pkill -x computer-checker
     sleep 2
   done
+  CARGO_TARGET_DIR=$CACHE/uji cargo test --release --locked --lib sys::mac
   CARGO_TARGET_DIR=$CACHE/uji cargo test --release --locked --lib cek_sungguhan -- --ignored --nocapture | tee dist/coba/laporan.txt
 }
 

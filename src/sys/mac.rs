@@ -87,9 +87,10 @@ fn keping(p: &Value) -> Vec<Keping> {
     semua(&p["SPMemoryDataType"], &mut isi);
     isi.into_iter()
         .filter_map(|d| {
-            let ukuran = Some(teks(d, "dimm_size"))
-                .filter(|s| !s.is_empty())
-                .unwrap_or_else(|| teks(d, "SPMemoryDataType"));
+            let mut ukuran = teks(d, "dimm_size");
+            if ukuran.is_empty() && teks(d, "dimm_type").starts_with("LP") {
+                ukuran = teks(d, "SPMemoryDataType");
+            }
             let mut k = ukuran.split(' ');
             let n = k.next()?.parse::<u64>().ok()?;
             Some(Keping {
@@ -260,4 +261,30 @@ pub fn buka_langsung(jalur: &Path) -> std::io::Result<File> {
         libc::fcntl(f.as_raw_fd(), libc::F_NOCACHE, 1);
     }
     Ok(f)
+}
+
+#[cfg(test)]
+mod uji {
+    use super::*;
+
+    #[test]
+    fn ram_menyatu_bukan_keping_tunggal() {
+        let p = |jenis: &str| {
+            serde_json::json!({"SPMemoryDataType": [
+                {"SPMemoryDataType": "8 GB", "dimm_type": jenis, "dimm_manufacturer": "Hynix"}
+            ]})
+        };
+        assert!(keping(&p("unknown")).is_empty());
+        let k = keping(&p("LPDDR4"));
+        assert_eq!((k.len(), k[0].mb, k[0].jenis.as_str()), (1, 8192, "LPDDR4"));
+    }
+
+    #[test]
+    fn membaca_keping_mac_intel() {
+        let k = keping(&serde_json::json!({"SPMemoryDataType": [{"_items": [
+            {"_name": "BANK 0", "dimm_size": "8 GB", "dimm_type": "DDR4", "dimm_speed": "2667 MHz"},
+            {"_name": "BANK 1", "dimm_size": "empty", "dimm_type": "empty"}
+        ]}]}));
+        assert_eq!((k.len(), k[0].mb, k[0].mts_dipakai), (1, 8192, 2667));
+    }
 }

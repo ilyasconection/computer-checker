@@ -562,7 +562,8 @@ impl Aplikasi {
                     .clicked();
                     let info = h.papan.info.as_ref();
                     if info.is_some_and(|i| {
-                        !i.admin
+                        cfg!(not(target_os = "macos"))
+                            && !i.admin
                             && (i.keping.is_empty()
                                 || i.cakram.iter().any(|c| !c.usb && c.sehat.is_none()))
                     }) {
