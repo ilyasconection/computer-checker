@@ -3,7 +3,6 @@
 ## 2.3.0 (2026-12-30)
 
 - First version for Mac, for Intel and Apple silicon in one app.
-- Finds a font for Chinese text on every system that has one.
 
 ## 2.2.0 (2026-12-29)
 

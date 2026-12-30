@@ -39,11 +39,12 @@ mac() {
   for u in 16 32 128 256; do sips -z $u $u aset/ikon.png --out "$ikon/icon_${u}x${u}.png" >/dev/null; done
   iconutil -c icns "$ikon" -o "$app/Contents/Resources/ikon.icns"
   cp aset/Info.plist "$app/Contents/Info.plist"
-  cp LICENSE THIRD-PARTY-LICENSES.txt "$app/Contents/Resources/"
   for u in CFBundleShortVersionString CFBundleVersion; do plutil -replace $u -string "$VERSI" "$app/Contents/Info.plist"; done
   lipo -create -output "$app/Contents/MacOS/computer-checker" "$CACHE"/mac/*-apple-darwin/release/computer-checker
   codesign --force --sign - "$app"
-  ditto -c -k --keepParent "$app" "dist/$NAMA Mac.zip"
+  rm -f "dist/$NAMA Mac.zip"
+  local tujuan="$PWD/dist/$NAMA Mac.zip"
+  (cd "$CACHE/mac" && zip -q -r -X "$tujuan" "$NAMA.app")
 }
 
 coba_mac() {

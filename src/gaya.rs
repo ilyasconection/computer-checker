@@ -206,6 +206,11 @@ fn pasang_huruf(ctx: &Context) {
             0,
         ),
         (format!("{noto}-Regular.ttc"), format!("{noto}-Bold.ttc"), 2),
+        (
+            "/System/Library/Fonts/STHeiti Light.ttc".into(),
+            "/System/Library/Fonts/STHeiti Medium.ttc".into(),
+            1,
+        ),
     ];
     if let Some((biasa, kuat, nomor)) = calon.iter().find_map(|(a, b, n)| {
         let biasa = std::fs::read(a).ok()?;
